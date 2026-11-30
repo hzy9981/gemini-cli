@@ -2,10 +2,9 @@ FROM node:20-slim AS builder
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-COPY packages/ ./packages/
+COPY . .
 
-RUN npm ci
+RUN npm ci --ignore-scripts
 RUN npm run build
 
 RUN mkdir -p packages/cli/dist && \
